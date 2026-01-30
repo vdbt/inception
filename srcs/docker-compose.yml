@@ -1,0 +1,156 @@
+services:
+  nginx:
+    container_name: nginx
+    build: requirements/nginx
+    image: nginx
+    volumes:
+      - wordpress:/var/www/html
+    ports:
+      - "443:443"
+    networks:
+      - inception
+    depends_on:
+      - wordpress
+    restart: always
+
+  wordpress:
+    container_name: wordpress
+    build: requirements/wordpress
+    image: wordpress
+    env_file:
+      - .env
+    volumes:
+      - wordpress:/var/www/html
+    networks:
+      - inception
+    depends_on:
+      - mariadb
+    restart: always
+    secrets:
+      - wp_admin_pass
+      - wp_user_pass
+      - db_user_pass
+
+  mariadb:
+    container_name: mariadb
+    build: requirements/mariadb
+    image: mariadb
+    env_file:
+      - .env
+    volumes:
+      - mariadb:/var/lib/mysql
+    networks:
+      - inception
+    secrets:
+      - db_admin_pass
+      - db_user_pass
+    restart: always
+
+  adminer:
+    container_name: adminer
+    build: ./requirements/bonus/adminer
+    image: adminer
+    depends_on:
+      - mariadb
+    env_file:
+      - .env
+    networks:
+      - inception
+    ports:
+      - 8080:8080
+    restart: on-failure
+
+  ftp:
+    container_name: ftp
+    build: ./requirements/bonus/ftp
+    image: ftp
+    volumes:
+      - wordpress:/var/www/html
+    env_file:
+      - .env
+    secrets:
+      - ftp_pass
+    networks:
+      - inception
+    ports:
+      - "21:21"
+      - "40000-40004:40000-40004"
+    restart: always
+
+  redis:
+    container_name: redis
+    build: ./requirements/bonus/redis
+    image: redis
+    env_file:
+      - .env
+    networks:
+      - inception
+    expose:
+      - "6379"
+    restart: on-failure
+
+  portainer:
+    container_name: portainer
+    build: ./requirements/bonus/portainer
+    image: portainer
+    env_file:
+      - .env
+    secrets:
+      - wp_admin_pass
+    networks:
+      - inception
+    ports:
+      - 9000:9000
+      - 9443:9443
+    volumes:
+      - /etc/localtime:/etc/localtime:ro
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /dossier_docker/portainer/data:/data
+    restart: on-failure
+
+  static:
+    container_name: static
+    build: ./requirements/bonus/static
+    image: static
+    env_file:
+      - .env
+    networks:
+      - static
+    ports:
+      - 8081:8081
+    restart: always
+
+volumes:
+  wordpress:
+    name: wordpress
+    driver_opts:
+      type: none
+      device: /home/vbuchin/data/wordpress
+      o: bind
+  mariadb:
+    name: mariadb
+    driver_opts:
+      type: none
+      device: /home/vbuchin/data/mariadb
+      o: bind
+
+networks:
+  inception:
+    name: inception
+    driver: bridge
+
+  static:
+    name: static
+    driver: bridge
+
+secrets:
+  db_admin_pass:
+    file: ../secrets/db_admin_pass.txt
+  db_user_pass:
+    file: ../secrets/db_user_pass.txt
+  wp_admin_pass:
+    file: ../secrets/wp_admin_pass.txt
+  wp_user_pass:
+    file: ../secrets/wp_user_pass.txt
+  ftp_pass:
+    file: ../secrets/ftp_pass.txt

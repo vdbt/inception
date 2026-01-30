@@ -1,0 +1,34 @@
+@import url("https://fonts.googleapis.com/css2?family=Orbitron:wght@400..900&display=swap");
+
+	:root {
+		color-scheme: light dark;
+		--light-bg: white;
+		--light-bg2: rgb(237, 238, 240);
+		--light-color: black;
+		--light-border: rgb(196, 199, 203);
+		--dark-bg:rgb(24, 25, 27);
+		--dark-bg2: rgb(46, 48, 52);
+		--dark-color:white;
+		--dark-border: rgb(24, 25, 27);
+		--dark-shadow: rgba(255, 255, 255, 0.7);
+		--light-shadow: rgba(255, 255, 255, 0.5);
+	}
+	.light {
+		color-scheme: light;
+	}
+	.dark {
+		color-scheme: dark;
+	}
+	* {
+		padding: 0;
+		margin: 0;
+	}
+	body {
+		color: light-dark(var(--light-color), var(--dark-color));
+	}
+	canvas {
+		border: 2px light-dark(var(--light-color), var(--dark-color));
+		color: light-dark(var(--light-bg2), var(--dark-bg2));
+		display: block;
+		margin: 0 auto;
+	}

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+	<style class="wp-fonts-local">
+	@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:fallback;src:url('https://vbuchin.42.fr/wp-content/themes/twentytwentyfive/assets/fonts/manrope/Manrope-VariableFont_wght.woff2') format('woff2');}
+	@font-face{font-family:"Fira Code";font-style:normal;font-weight:300 700;font-display:fallback;src:url('https://vbuchin.42.fr/wp-content/themes/twentytwentyfive/assets/fonts/fira-code/FiraCode-VariableFont_wght.woff2') format('woff2');}
+	</style>
+	<style>
+	:root{color-scheme:light dark;
+	--wp--preset--font-family--manrope: Manrope, sans-serif;
+	--wp--preset--font-family--fira-code: "Fira Code", monospace;
+	}
+	body{font-family:var(--wp--preset--font-family--fira-code);background-color:#fff;color:#000; padding: 0.5em; margin:.5em;}
+	h1{font-weight:bolder;font-size:2.75em;display:contents}
+	p{margin:10px 25px;line-height:1.5em}.footer{margin-top:2em;font-size:.95em; margin: 10px; }
+	.box{background-color:#f0f0f1; border: 1px solid #c3c4c7; box-shadow: 0 3px 9px rgba(0,0,0,.4); border-radius:25px;}
+	.footer-label{display:inline-block;font-weight:700;cursor:pointer;user-select:none;padding:.5em .5em .5em 1.75em;border-radius:.25em;position:relative;transition:background-color .2s}.footer-label::before{content:"";position:absolute;left:.6em;top:50%;width:.4em;height:.4em;border:solid currentColor;border-width:.15em .15em 0 0;transform-origin:center;transform:translateY(-50%) rotate(45deg);transition:transform .2s}
+	.footer-toggle:checked+.footer-label::before{transform:translateY(-50%) rotate(135deg)}.footer .info-list{opacity:0;max-height:0;overflow:hidden;display:grid;grid-template-columns:max-content 1fr;gap:.5rem 1rem;list-style:none;padding:0;margin-top:0;transition:opacity .4s,max-height .4s,margin-top .4s}
+	.footer-toggle:checked+.footer-label+.info-list{opacity:1;max-height:1000px;margin-top:1em}.footer .ilabel{font-weight:700;text-align:right;white-space:nowrap}.footer .ivalue{word-break:break-word}@media (max-width:600px){.footer .info-list{grid-template-columns:1fr}.footer .ilabel{text-align:left;margin-top:.75em}.footer .ivalue{margin-left:0}}@media (prefers-color-scheme:dark){body{background-color:#121212;color:#e0e0e0}a{color:#90caf9}hr{border-color:#444}
+	.footer-label{background-color:#2a2a2a;color:#e0e0e0}.footer-label:hover{background-color:#3a3a3a}}
+	@media (prefers-color-scheme:light){
+	body{background-color:#fff;color:#000}
+	a{color:#1a0dab}hr{border-color:#ccc}.footer-label{background-color:#eee;color:#000}
+	.footer-label:hover{background-color:#ddd}}
+	</style></head>
+<body>
+<div class="box">
+<h2>&nbsp;&nbsp;<!--# echo var="status" default="" -->: <!--# echo var="status_text" default="Something exploded..." --></h2>
+<!--# if expr="$status = 400" --><p>Your request was malformed. Please check the syntax or input parameters.</p>
+<!--# elif expr="$status = 401" --><p>Authentication is required to access this resource. Please log in or provide valid credentials.</p>
+<!--# elif expr="$status = 402" --><p>The requested content requires payment before it can be accessed.</p>
+<!--# elif expr="$status = 403" --><p>You do not have permission to access this resource. Access has been explicitly denied.</p>
+<!--# elif expr="$status = 404" --><p>The requested content could not be found on this server. Double-check the URL. <br />It is possible the page recently moved or was not even available on this server to begin with.</p>
+<!--# elif expr="$status = 405" --><p>The method used in the request is not allowed for this resource (Using POST where only GET is accepted).</p>
+<!--# elif expr="$status = 406" --><p>The requested content type is not acceptable based on the Accept headers sent.</p>
+<!--# elif expr="$status = 407" --><p>Proxy authentication is required before this request can be fulfilled.</p>
+<!--# elif expr="$status = 408" --><p>The server timed out waiting for the request. Try again later.</p>
+<!--# elif expr="$status = 409" --><p>There was a conflict with the current state of the resource. It is possible that the content has been modified by someone else.</p>
+<!--# elif expr="$status = 410" --><p>The requested resource has been permanently removed and is no longer available.</p>
+<!--# elif expr="$status = 411" --><p>The server requires a 'Content-Length' header to process this request.</p>
+<!--# elif expr="$status = 412" --><p>A precondition set in the request headers was not met by the server.</p>
+<!--# elif expr="$status = 413" --><p>The request payload is too large for the server to handle.</p>
+<!--# elif expr="$status = 414" --><p>The requested URI is too long for the server to process.</p>
+<!--# elif expr="$status = 415" --><p>The media type in the request is not supported by the server.</p>
+<!--# elif expr="$status = 416" --><p>The requested byte range is not satisfiable (invalid or outside resource bounds).</p>
+<!--# elif expr="$status = 417" --><p>The server cannot meet the expectations specified in the 'Expect' header.</p>
+<!--# elif expr="$status = 418" --><p>Hmmmm... the server refuses to brew coffee because it is, in fact, a teapot.</p>
+<!--# elif expr="$status = 421" --><p>Your request was directed to a server that is not able to produce a suitable response.</p>
+<!--# elif expr="$status = 422" --><p>The server understands the content but cannot process the instructions (Data Validation Failure or Semantic Error).</p>
+<!--# elif expr="$status = 423" --><p>The resource is currently locked and cannot be accessed or modified.</p>
+<!--# elif expr="$status = 424" --><p>This request failed because a previous request it depended on failed.</p>
+<!--# elif expr="$status = 425" --><p>The server is unwilling to risk processing that request, as it might be replayed.</p>
+<!--# elif expr="$status = 426" --><p>You must upgrade to a different protocol version to access this resource.</p>
+<!--# elif expr="$status = 428" --><p>This request requires conditional headers to prevent accidental overwrites.</p>
+<!--# elif expr="$status = 429" --><h2>Your client is being rate-limited / throttled.</h2><p>Too many requests have been sent from your client to the server in a very short amount of time. <br/><br /><b>Slow down your connections to this server.</p>
+<!--# elif expr="$status = 431" --><p>One or more request headers are too large for the server to process.</p>
+<!--# elif expr="$status = 451" --><p>This content is unavailable or restricted due to legal reasons. This could be due to censorship or a court/legal order.</p>
+<!--# elif expr="$status = 500" --><p>The server encountered an internal error. This is not your fault.</p>
+<!--# elif expr="$status = 501" --><p>The backend server does not support the functionality required to fulfill the request.</p>
+<!--# elif expr="$status = 502" --><p>The load balancer received an invalid response from the upstream backend server(s). This is an internal issue, and not a you issue. Please try again later.</p>
+<!--# elif expr="$status = 503" --><p>The load balancer server is temporarily unable to handle the request you have sent. This is often due to overload, backend issues, or maintenance. Please try again later.</p>
+<!--# elif expr="$status = 504" --><p>The load balancer experienced a time out event while waiting for a response from the upstream server. This is an internal issue, and not a you issue. Please try again later.</p>
+<!--# elif expr="$status = 505" --><p>The HTTP protocol version used in the request is not supported or allowed.</p>
+<!--# elif expr="$status = 506" --><p>The server has an internal configuration error (negotiation failure).</p>
+<!--# elif expr="$status = 507" --><p>The server is out of storage space / resources to fulfill your request.</p>
+<!--# elif expr="$status = 508" --><p>An infinite loop was detected during request processing - the connection was terminated.</p>
+<!--# elif expr="$status = 510" --><p>Further extensions are required to fulfill the request.</p>
+<!--# elif expr="$status = 511" --><p>Network authentication is required before access is granted.</p>
+<!--# else --><p>An unexpected status code was returned. We're not sure what happened, but something possibly exploded into a thousand pieces...</p><!--# endif -->
+<hr noshade /><div class="footer"><input type="checkbox" id="toggle-footer" class="footer-toggle" hidden><label for="toggle-footer" class="footer-label">Client Request Info</label><ul class="info-list"><li class="ilabel">IP Address:</li><li class="ivalue"><!--# echo var="remote_addr" --></li><li class="ilabel">User Agent:</li><li class="ivalue"><!--# echo var="http_user_agent" --></li><li class="ilabel">Request Method:</li><li class="ivalue"><!--# echo var="request_method" --></li><li class="ilabel">Server:</li><li class="ivalue"><!--# echo var="server_name" --></li><li class="ilabel">Request URI:</li><li class="ivalue"><!--# echo var="request_uri" --></li><li class="ilabel">Query String:</li><li class="ivalue"><!--# echo var="query_string" --></li></ul></div>
+</div>
+</body></html>
